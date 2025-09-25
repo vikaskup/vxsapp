@@ -1,0 +1,35 @@
+Absolutely! You want a **single “readme” style file** that contains **all the port details** for your Docker Kafka + Zookeeper + AKHQ setup so you can reference it easily. Here’s a clean version:
+
+---
+
+# 🔹 Kafka Docker Stack Port Details
+
+| Service      | Container Port | Host Port | Description                                        |
+| ------------ | -------------- | --------- | -------------------------------------------------- |
+| Zookeeper    | 2181           | 2181      | Zookeeper client port for Kafka broker connection  |
+| Kafka Broker | 9092           | 9092      | Internal broker port for container communication   |
+| Kafka Broker | 9094           | 9094      | External port for host (Mac) apps like Spring Boot |
+| AKHQ UI      | 8080           | 8090      | Web UI to monitor Kafka, accessible in browser     |
+
+---
+
+# 🔹 How to Access
+
+* **AKHQ UI** → `http://localhost:8090`
+* **Kafka broker for Spring Boot** → `localhost:9094`
+* **Zookeeper client** → `localhost:2181`
+
+---
+
+# 🔹 Notes
+
+* **host.docker.internal:9094** is used in **AKHQ environment** so the container can access Kafka on Mac host.
+* Internal ports (like 9092) are mostly used for **inter-container communication**.
+* AKHQ maps **container port 8080 → host 8090** to avoid conflicts.
+
+---
+
+I can also create a **ready-to-save `ports-readme.md` file** for you so you can just open it anytime without copying from here.
+
+Do you want me to do that?
+
